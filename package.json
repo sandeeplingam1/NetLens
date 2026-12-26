@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "postinstall": "node scripts/rebuild-native.js"
+    "postinstall": "node scripts/rebuild-native.js",
+    "test:security": "node --test tests/external-url.test.js"
   },
   "build": {
     "appId": "com.netlens.terminal",
