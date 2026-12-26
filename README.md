@@ -1,55 +1,51 @@
 # NetLens
 
-NetLens is a modern, AI-powered desktop network terminal designed specifically for Network Engineers. It is a state-of-the-art alternative to legacy applications like SecureCRT or PuTTY, combining professional terminal capabilities with a sleek, modern interface and integrated AI assistance.
+A desktop network terminal for engineers who work across heterogeneous infrastructure. NetLens combines terminal sessions, operational tooling and optional AI-assisted troubleshooting in one workspace.
 
-## Features
+**Status:** Early development (0.1.0). Intended for evaluation and lab use; production readiness has not been established.
 
-- **Multi-Protocol Support:** Connect via SSH, Telnet, or direct Serial (Console) cables.
-- **Advanced Layouts:** Support for multi-tab sessions and horizontal/vertical split views to monitor multiple devices simultaneously.
-- **Broadcast Mode:** Type a command once (e.g., `write mem`) and send it to all open terminal tabs simultaneously.
-- **AI Integration:** Highlight complex log outputs (like BGP drops or OSPF errors) and instantly ask the built-in AI assistant to explain what went wrong.
-- **Macros:** Create custom command sequences with automated delays to speed up repetitive configuration tasks.
-- **Visual Pattern Highlighting:** Automatically colorize keywords (e.g., `ERROR`, `DOWN`, `UP`) based on customizable regex rules.
-- **Port Forwarding:** Built-in SSH tunnel management for securely accessing internal web interfaces.
-- **Local & Secure:** All session data and credentials are encrypted and stored locally on your machine. No cloud databases required.
+## Capabilities
 
-## Installation
+- SSH, serial console, Telnet and local shell sessions; prefer SSH over unencrypted Telnet.
+- Multi-tab and split-pane workflows, command macros and broadcast input.
+- SSH host-key prompts, SFTP, port forwarding, session management and topology views.
+- Search and configurable terminal highlighting.
+- Optional AI assistance for interpreting command output and logs.
 
-NetLens runs entirely locally. You can download the latest installer from the [Releases](https://github.com/sandeep-lingam/netlens/releases) page.
+## Architecture
 
-### For Mac (Apple Silicon)
-1. Download the `NetLens-v1.0-Mac.dmg` release.
-2. Double-click the DMG and drag NetLens into your Applications folder.
-3. *Note: As this is an unsigned application, you may need to Right-Click -> Open the app the first time to bypass the macOS "Unidentified Developer" warning.*
+```mermaid
+flowchart LR
+    UI["React / TypeScript workspace"] --> IPC["Electron preload bridge"]
+    IPC --> Main["Electron main process"]
+    Main --> Term["SSH / serial / local terminals"]
+    Main --> Store["Local session storage"]
+    Main --> AI["Configured AI provider"]
+```
 
-### For Windows
-1. Download the latest `NetLens-v1.0-Windows.exe` from the [Releases](https://github.com/sandeep-lingam/netlens/releases) page.
-2. Double-click the installer and follow the setup wizard.
-
-### For Linux
-1. Download the `.AppImage` or `.deb` from the [Releases](https://github.com/sandeep-lingam/netlens/releases) page.
-2. Make the AppImage executable: `chmod +x NetLens-*.AppImage`
-3. Run it: `./NetLens-*.AppImage`
+Electron isolates the renderer behind a preload API. Native modules provide terminal and serial connectivity; the main process manages sessions and persistence.
 
 ## Development
 
-NetLens is built with **Electron**, **React**, **TypeScript**, and **Vite**.
+Install a supported Node.js release and platform build prerequisites for native modules, then run:
 
-To run the app in developer mode (with hot-reloading):
-
-```bash
-# Install dependencies
-npm install
-
-# Start the development server
+```sh
+git clone https://github.com/sandeeplingam1/NetLens.git
+cd NetLens
+npm ci
 npm run dev
 ```
 
-To build a production release manually on your own machine:
+Run the existing Vitest suite with `npm test`. Build platform packages with `npm run build:mac`, `npm run build:win` or `npm run build:linux` on a compatible runner. Consult [Releases](https://github.com/sandeeplingam1/NetLens/releases) for any published artifacts; do not assume an installer exists for every platform.
 
-```bash
-npm run build
-```
+## Security and data handling
+
+Use test devices and non-sensitive sample output during evaluation. AI features may transmit selected terminal context to the configured provider. Review the provider and redact credentials, internal hostnames, addresses and operational data before submitting it. Local storage and credential handling require security review before production use. Verify SSH host keys, and review all commands before broadcasting them to multiple devices.
+
+## Technology
+
+Electron, React, TypeScript, Vite, xterm.js, ssh2, serialport, Zustand and Vitest.
 
 ## License
-MIT License
+
+The package metadata declares MIT. Refer to the repository's licensing information before redistribution.
