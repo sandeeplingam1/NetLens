@@ -6,3 +6,12 @@ dist/
 .temp*
 .vite/
 helix/
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+coverage/

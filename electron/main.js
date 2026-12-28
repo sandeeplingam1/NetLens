@@ -20,6 +20,7 @@ const fs     = require('fs')
 const os     = require('os')
 const net    = require('net')
 const crypto = require('crypto')
+const { getExternalWebUrl } = require('./external-url')
 
 // ── Native modules (lazy) ────────────────────────────────────────────────────
 let pty, Store, keytar, SerialPort
@@ -245,7 +246,10 @@ function createWindow() {
   }
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url)
+    const externalUrl = getExternalWebUrl(url)
+    if (externalUrl) {
+      shell.openExternal(externalUrl).catch(() => log.warn('Unable to open external web URL'))
+    }
     return { action: 'deny' }
   })
 
