@@ -10,10 +10,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
       with:
         node-version: 22
         cache: 'npm'
@@ -24,8 +24,8 @@ jobs:
     needs: test
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
       with:
         node-version: 22
         cache: 'npm'
@@ -33,7 +33,7 @@ jobs:
     - run: npm run build:mac ${{ github.event_name == 'pull_request' && '-- --publish never' || '' }}
       env:
         GH_TOKEN: ${{ github.event_name != 'pull_request' && secrets.GITHUB_TOKEN || '' }}
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v6
       with:
         name: NetLens-Mac
         path: |
@@ -44,8 +44,8 @@ jobs:
     needs: test
     runs-on: windows-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
       with:
         node-version: 22
         cache: 'npm'
@@ -53,17 +53,17 @@ jobs:
     - run: npm run build:win ${{ github.event_name == 'pull_request' && '-- --publish never' || '' }}
       env:
         GH_TOKEN: ${{ github.event_name != 'pull_request' && secrets.GITHUB_TOKEN || '' }}
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v6
       with:
         name: NetLens-Windows
         path: release/*.exe
 
   build-linux:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
       with:
         node-version: 22
         cache: 'npm'
@@ -73,7 +73,7 @@ jobs:
     - run: npm run build:linux ${{ github.event_name == 'pull_request' && '-- --publish never' || '' }}
       env:
         GH_TOKEN: ${{ github.event_name != 'pull_request' && secrets.GITHUB_TOKEN || '' }}
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v6
       with:
         name: NetLens-Linux
         path: |
